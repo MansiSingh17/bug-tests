@@ -47,8 +47,8 @@ def get_unique_items(items):
 
 def find_max(numbers):
     """Return the maximum number."""
-    # BUG: missing return statement
     max_val = max(numbers)
+    return max_val
 
 
 # ─── DATA HANDLING BUGS ───────────────────────────────────────────────────────
@@ -172,29 +172,27 @@ def create_user(name, email, role=None):
     Create user dict. Validates that name and email are non-empty strings.
     role defaults to 'viewer' if not provided.
     """
-    # BUG: no validation of name or email, role not defaulted
+    # BUG: no input validation, no default role
     return {"name": name, "email": email, "role": role}
 
 
 def categorize_score(score):
-    """Return letter grade A/B/C/F based on score."""
+    """Return letter grade: A (>=90), B (>=80), C (>=70), F otherwise."""
+    # BUG: missing the C and F branches, returns None for scores below 80
     if score >= 90:
         return 'A'
     elif score >= 80:
         return 'B'
-    elif score >= 70:
-        return 'C'
-    # BUG: missing else: return 'F'
 
 
 def get_http_status_message(code):
-    """Return HTTP status message for common codes."""
+    """Return human-readable HTTP status message."""
     messages = {
         200: "OK",
         201: "Created",
         400: "Bad Request",
         401: "Unauthorized",
         404: "Not Found",
-        # BUG: 500 is missing from the dict
+        # BUG: missing 500 entry
     }
     return messages.get(code, "Unknown")

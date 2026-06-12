@@ -11,8 +11,7 @@ import re
 
 def is_valid_user(is_active, is_verified):
     """User is valid if active AND verified."""
-    # BUG: should be 'and', not 'or'
-    return is_active or is_verified
+    return is_active and is_verified
 
 
 def is_admin(role):
@@ -48,8 +47,8 @@ def get_unique_items(items):
 
 def find_max(numbers):
     """Return the maximum number."""
-    # BUG: missing return statement
     max_val = max(numbers)
+    return max_val
 
 
 # ─── DATA HANDLING BUGS ───────────────────────────────────────────────────────
@@ -173,36 +172,27 @@ def create_user(name, email, role=None):
     Create user dict. Validates that name and email are non-empty strings.
     role defaults to 'viewer' if not provided.
     """
-    # BUG: docstring says validate name/email but validation is missing
-    # BUG: docstring says role defaults to 'viewer' but no default applied
+    # BUG: no input validation, no default role
     return {"name": name, "email": email, "role": role}
 
 
 def categorize_score(score):
-    """
-    Categorize score:
-    90-100 -> 'A'
-    80-89  -> 'B'
-    70-79  -> 'C'
-    below 70 -> 'F'
-    """
+    """Return letter grade: A (>=90), B (>=80), C (>=70), F otherwise."""
+    # BUG: missing the C and F branches, returns None for scores below 80
     if score >= 90:
         return 'A'
     elif score >= 80:
         return 'B'
-    elif score >= 70:
-        return 'C'
-    # BUG: missing else branch, returns None for scores below 70
 
 
 def get_http_status_message(code):
-    """Return human-readable message for HTTP status code."""
+    """Return human-readable HTTP status message."""
     messages = {
         200: "OK",
         201: "Created",
         400: "Bad Request",
         401: "Unauthorized",
         404: "Not Found",
-        # BUG: 500 is missing, should be 500: "Internal Server Error"
+        # BUG: missing 500 entry
     }
     return messages.get(code, "Unknown")
